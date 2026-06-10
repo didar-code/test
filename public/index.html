@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quick Group Chat</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="card">
+      <h1>💬 Group Chat</h1>
+      <div class="subtitle">Join instantly — no signup needed</div>
+
+      <div id="msg" class="message"></div>
+
+      <div class="input-group">
+        <label>Your Name</label>
+        <input id="username" placeholder="e.g. Didar" maxlength="20" />
+      </div>
+
+      <div class="input-group">
+        <label>Group Name</label>
+        <input id="group" placeholder="e.g. Tech" maxlength="30" />
+      </div>
+
+      <div class="quick-groups">
+        <div class="group-buttons">
+          <button class="group-btn" data-group="General">🌍 General</button>
+          <button class="group-btn" data-group="Gaming">🎮 Gaming</button>
+          <button class="group-btn" data-group="Tech">💻 Tech</button>
+          <button class="group-btn" data-group="Random">🎲 Random</button>
+        </div>
+      </div>
+
+      <div id="recent" class="recent"></div>
+
+      <button class="btn" onclick="joinChat()">Join Chat</button>
+
+      <div class="footer">🔒 Anonymous • Session-based</div>
+    </div>
+
+    <script>
+      const usernameInput = document.getElementById("username");
+      const groupInput = document.getElementById("group");
+      const msg = document.getElementById("msg");
+      const recentDiv = document.getElementById("recent");
+
+      // Load saved name
+      // usernameInput.value = localStorage.getItem("chat_username") || "";
+
+      // Quick groups
+      document.querySelectorAll(".group-btn").forEach((btn) => {
+        btn.onclick = () => (groupInput.value = btn.dataset.group);
+      });
+
+      function showMsg(text, type = "info") {
+        msg.className = `message ${type}`;
+        msg.textContent = text;
+        msg.style.display = "block";
+        setTimeout(() => (msg.style.display = "none"), 3000);
+      }
+
+      function joinChat() {
+        const username = usernameInput.value.trim();
+        const group = groupInput.value.trim();
+
+        if (username.length < 2 || group.length < 3) {
+          showMsg("Enter valid name & group", "error");
+          return;
+        }
+
+        localStorage.setItem("chat_username", username);
+        saveRecent(group);
+
+        window.location.href = `/chat?username=${encodeURIComponent(username)}&group=${encodeURIComponent(group)}`;
+      }
+
+      function saveRecent(group) {
+        let list = JSON.parse(localStorage.getItem("recent_groups") || "[]");
+        list = list.filter((g) => g !== group);
+        list.unshift(group);
+        list = list.slice(0, 5);
+        localStorage.setItem("recent_groups", JSON.stringify(list));
+        loadRecent();
+      }
+
+      function loadRecent() {
+        const list = JSON.parse(localStorage.getItem("recent_groups") || "[]");
+        recentDiv.innerHTML = list
+          .map((g) => `<span onclick="groupInput.value='${g}'">${g}</span>`)
+          .join("");
+      }
+
+      loadRecent();
+    </script>
+  </body>
+</html>

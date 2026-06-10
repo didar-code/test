@@ -1,0 +1,182 @@
+[
+  {
+    "id": "1769866238973-1b70a6",
+    "groupName": "Code",
+    "username": "Asik",
+    "message": "Hi didar",
+    "type": "text",
+    "fileInfo": null,
+    "timestamp": "2026-01-31T13:30:38.973Z"
+  },
+  {
+    "id": "1769866306803-ku370c",
+    "groupName": "Code",
+    "username": "Didar",
+    "message": "hi asik",
+    "type": "text",
+    "fileInfo": null,
+    "timestamp": "2026-01-31T13:31:46.803Z"
+  },
+  {
+    "id": "1769866380146-mtaxtl",
+    "groupName": "Code",
+    "username": "Asik22",
+    "message": "fddsf",
+    "type": "text",
+    "fileInfo": null,
+    "timestamp": "2026-01-31T13:33:00.147Z"
+  },
+  {
+    "id": "1769866428123-ervejq",
+    "groupName": "Code",
+    "username": "Asik",
+    "message": "Shared a file",
+    "type": "file",
+    "fileInfo": {
+      "id": "1769866428118-d1o2nn",
+      "filename": "1769866428114-297045297.PNG",
+      "originalname": "whaaaaaatt.PNG",
+      "path": "/uploads/1769866428114-297045297.PNG",
+      "size": 113292,
+      "uploader": "Asik",
+      "groupName": "Code",
+      "uploadedAt": "2026-01-31T13:33:48.118Z"
+    },
+    "timestamp": "2026-01-31T13:33:48.123Z"
+  },
+  {
+    "id": "1769867081976-ujk47a",
+    "groupName": "Code",
+    "username": "Asik",
+    "message": "hgf",
+    "type": "text",
+    "fileInfo": null,
+    "timestamp": "2026-01-31T13:44:41.976Z"
+  },
+  {
+    "id": "1769883997455-ycu2aj",
+    "groupName": "Tech",
+    "username": "Asik",
+    "message": "Shared a file",
+    "type": "file",
+    "fileInfo": {
+      "id": "1769883997451-1v25mn",
+      "filename": "1769883997447-94189680.pdf",
+      "originalname": "datasheet.pdf",
+      "path": "/uploads/1769883997447-94189680.pdf",
+      "size": 132171,
+      "uploader": "Asik",
+      "groupName": "Tech",
+      "uploadedAt": "2026-01-31T18:26:37.451Z"
+    },
+    "timestamp": "2026-01-31T18:26:37.455Z"
+  },
+  {
+    "id": "1769884041171-09cllj",
+    "groupName": "Tech",
+    "username": "Asik",
+    "message": "d",
+    "type": "text",
+    "fileInfo": null,
+    "timestamp": "2026-01-31T18:27:21.171Z"
+  },
+  {
+    "id": "1769884049603-ppy5be",
+    "groupName": "Tech",
+    "username": "Asik",
+    "message": "gh",
+    "type": "text",
+    "fileInfo": null,
+    "timestamp": "2026-01-31T18:27:29.603Z"
+  },
+  {
+    "id": "1769884065828-p6wdm5",
+    "groupName": "Tech",
+    "username": "Asik",
+    "message": "kjhj",
+    "type": "text",
+    "fileInfo": null,
+    "timestamp": "2026-01-31T18:27:45.828Z"
+  },
+  {
+    "id": "1769884079955-ch8xhx",
+    "groupName": "Tech",
+    "username": "Asik",
+    "message": "gfdg",
+    "type": "text",
+    "fileInfo": null,
+    "timestamp": "2026-01-31T18:27:59.955Z"
+  },
+  {
+    "id": "1769884089123-81nogh",
+    "groupName": "Tech",
+    "username": "Asik",
+    "message": "fdgfd",
+    "type": "text",
+    "fileInfo": null,
+    "timestamp": "2026-01-31T18:28:09.123Z"
+  },
+  {
+    "id": "1769886021922-f3sdmy",
+    "groupName": "Tech",
+    "username": "Didar",
+    "message": "gfdg",
+    "type": "text",
+    "fileInfo": null,
+    "timestamp": "2026-01-31T19:00:21.922Z"
+  },
+  {
+    "id": "1769886035812-pfx7qc",
+    "groupName": "Tech",
+    "username": "Didar",
+    "message": "fgfd",
+    "type": "text",
+    "fileInfo": null,
+    "timestamp": "2026-01-31T19:00:35.812Z"
+  },
+  {
+    "id": "1769886928818-6x1ivm",
+    "clientMessageId": "2cab56b9-0c19-4ebc-90d1-237afcbcc8d4",
+    "groupName": "Tech",
+    "username": "Didar",
+    "message": "gddf",
+    "fileInfo": null,
+    "timestamp": "2026-01-31T19:15:28.816Z"
+  },
+  {
+    "id": "1769886974307-xan539",
+    "clientMessageId": "28934407-0343-44a3-899b-2c5f78ad40eb",
+    "groupName": "Tech",
+    "username": "Asik",
+    "message": "hi didar",
+    "fileInfo": null,
+    "timestamp": "2026-01-31T19:16:14.305Z"
+  },
+  {
+    "id": "1769887054506-du8baj",
+    "clientMessageId": "fa5994fd-f266-4f79-8c74-a0a2380f1a01",
+    "groupName": "General",
+    "username": "Didar",
+    "message": "Whats uppp?",
+    "fileInfo": null,
+    "timestamp": "2026-01-31T19:17:34.504Z"
+  },
+  {
+    "id": "1769887101202-r5jj55",
+    "clientMessageId": "2ae77472-852a-4106-861c-5ec9ebaed5ef",
+    "groupName": "General",
+    "username": "Asik",
+    "message": "Fine",
+    "fileInfo": null,
+    "timestamp": "2026-01-31T19:18:21.200Z"
+  },
+  {
+    "id": "1769889833821-idzgl7",
+    "groupName": "Code",
+    "username": "Didar",
+    "message": "dsf",
+    "type": "text",
+    "fileInfo": null,
+    "timestamp": "2026-01-31T20:03:53.821Z"
+  }
+]

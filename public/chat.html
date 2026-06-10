@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Group Chat</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/style.css" />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+
+    <!-- Libraries -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <!-- SIDEBAR -->
+      <div class="sidebar">
+        <div class="sidebar-header">
+          <h2 id="group-title">Group Chat</h2>
+          <div class="online-status">
+            <i class="fas fa-circle online-icon"></i>
+            <span id="online-count">1</span> Online
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3><i class="fas fa-users"></i> Online Members</h3>
+          <div id="online-users" class="user-list">
+            <!-- Users will be loaded here -->
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h3><i class="fas fa-folder-open"></i> Shared Files</h3>
+          <div id="shared-files" class="file-list">
+            <!-- Files will be loaded here -->
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <button id="leave-group" class="btn-danger">
+            <i class="fas fa-sign-out-alt"></i> Leave Group
+          </button>
+        </div>
+      </div>
+
+      <!-- MAIN CHAT -->
+      <div class="main-chat">
+        <div class="chat-header">
+          <div class="header-info">
+            <h2 id="current-group">Group Chat</h2>
+            <div id="typing-indicator"></div>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chat-messages">
+          <!-- Messages will be displayed here -->
+        </div>
+
+        <div class="chat-input">
+          <div class="input-container">
+            <!-- File upload button -->
+            <button class="btn-icon" id="file-upload-btn" title="Attach file">
+              <i class="fas fa-paperclip"></i>
+            </button>
+
+            <input
+              type="text"
+              id="message-input"
+              placeholder="Type your message here..."
+              autocomplete="off"
+            />
+
+            <div class="input-actions">
+              <!-- Send Button -->
+              <button class="btn-primary" id="send-btn">
+                <i class="fas fa-paper-plane"></i> Send
+              </button>
+
+              <!-- Clear Chat Button -->
+              <button
+                class="btn-danger"
+                id="clear-chat"
+                title="Delete Chat History"
+              >
+                <i class="fas fa-trash"></i> Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- File preview area -->
+          <div id="file-preview" class="file-preview-area">
+            <!-- File previews will appear here -->
+          </div>
+
+          <!-- Hidden file input -->
+          <input type="file" id="file-input" hidden multiple />
+        </div>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="/js/chat.js"></script>
+  </body>
+</html>
