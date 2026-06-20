@@ -1,14 +1,146 @@
-<!DOCTYPE html>
-<html lang="en">
+<div class="container mt-4">
+  <h3 class="mb-3">Category With Products</h3>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
+  @if (msg) {
+    <div class="alert alert-info">{{ msg }}</div>
+  }
+  @if (loading) {
+    <div class="alert alert-warning">Loading list...</div>
+  }
 
-<body>
-    <form action="">fasdfasdfasdf</form>
-</body>
+  <form #f="ngForm" (ngSubmit)="save(f)" class="card p-3 mb-4">
+    <input
+      class="form-control mb-3"
+      placeholder="Category Name"
+      name="categoryName"
+      [(ngModel)]="form.name"
+      required
+    />
 
-</html>
+    <h5>Products</h5>
+
+    @for (p of form.products; track $index; let i = $index) {
+      <div class="border rounded p-3 mb-3">
+        <div class="d-flex justify-content-between mb-2">
+          <b>Product {{ i + 1 }}</b>
+          <button type="button" class="btn btn-danger btn-sm" (click)="removeProduct(i)">
+            Remove
+          </button>
+        </div>
+
+        <div class="row g-2">
+          @for (field of inputFields; track field[0]) {
+            <div class="col-md-4">
+              <input
+                class="form-control"
+                [type]="field[2]"
+                [placeholder]="field[1]"
+                [name]="field[0] + i"
+                [ngModel]="get(p, field[0])"
+                (ngModelChange)="set(p, field[0], $event)"
+              />
+            </div>
+          }
+
+          <div class="col-md-4">
+            <select class="form-select" [name]="'modelId' + i" [(ngModel)]="p.modelId" required>
+              <option value="">Select Model</option>
+              @for (m of models; track m.modelId) {
+                <option [value]="m.modelId">{{ m.name }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <input
+              type="file"
+              class="form-control"
+              accept="image/*"
+              [required]="!p.productID"
+              (change)="fileChange($event, i)"
+            />
+          </div>
+
+          <div class="col-md-2">
+            <button type="button" class="btn btn-primary" (click)="addProduct()">
+              Add Product
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+
+    <div class="d-flex justify-content-end gap-2">
+      <button type="submit" class="btn btn-success" [disabled]="saving">
+        {{ saving ? 'Saving...' : form.categoryID ? 'Update' : 'Save' }}
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="clear()">Clear</button>
+    </div>
+  </form>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle">
+      <thead>
+        <tr>
+          <th>Category</th>
+          <th>Products</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (cat of categories; track cat.categoryID) {
+          <tr>
+            <td>{{ cat.name }}</td>
+            <td>
+              <div class="table-responsive">
+                <table class="table table-sm table-bordered mb-0 align-middle">
+                  <thead>
+                    <tr>
+                      <th>Image</th>
+                      @for (f of tableFields; track f[0]) {
+                        <th>{{ f[1] }}</th>
+                      }
+                      <th>Model</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (p of cat.products; track p.productID) {
+                      <tr>
+                        <td>
+                          <img
+                            [src]="imageUrl(p.imagePath)"
+                            width="60"
+                            height="45"
+                            class="img-thumbnail"
+                            alt="Product Image"
+                          />
+                        </td>
+                        @for (f of tableFields; track f[0]) {
+                          <td>{{ p[f[0]] }}</td>
+                        }
+                        <td>{{ modelName(p) }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </td>
+            <td>
+              <button type="button" class="btn btn-warning btn-sm me-2" (click)="edit(cat)">
+                Edit
+              </button>
+              <button type="button" class="btn btn-danger btn-sm" (click)="del(cat.categoryID)">
+                Delete
+              </button>
+            </td>
+          </tr>
+        }
+        @if (!loading && !categories.length) {
+          <tr>
+            <td colspan="3" class="text-center text-muted">No data found</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
